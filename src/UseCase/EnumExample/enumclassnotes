@@ -1,0 +1,61 @@
+In Kotlin, enum classes are special classes used to represent a fixed set of constants.
+ They’re similar to enums in Java, but more powerful because they can also contain properties, methods, and even implement interfaces.
+
+✅ What is an enum class?
+
+An enum class defines a group of related constants.
+Example:
+
+enum class Direction {
+    NORTH, SOUTH, EAST, WEST
+}
+
+
+You can use it like:
+
+val dir = Direction.NORTH
+println(dir)          // Output: NORTH
+println(dir.name)     // NORTH
+println(dir.ordinal)  // 0 (index)
+
+✅ Enums can have properties and methods
+enum class Day(val isWeekend: Boolean) {
+    MONDAY(false),
+    TUESDAY(false),
+    WEDNESDAY(false),
+    THURSDAY(false),
+    FRIDAY(false),
+    SATURDAY(true),
+    SUNDAY(true);
+
+    fun describe() =
+        if (isWeekend) "Relax, it's the weekend!" else "It's a weekday."
+}
+
+
+Usage:
+
+println(Day.SATURDAY.isWeekend) // true
+println(Day.MONDAY.describe())  // It's a weekday.
+
+✅ Enums can implement interfaces
+interface Printable {
+    fun printValue()
+}
+
+enum class Option : Printable {
+    YES {
+        override fun printValue() = println("You selected YES")
+    },
+    NO {
+        override fun printValue() = println("You selected NO")
+    }
+}
+
+When to use an enum?
+
+Use an enum when you need:
+
+✔ A fixed number of constant values
+✔ Readable and type-safe code
+✔ Optional custom behavior per constant
